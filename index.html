@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Prachi ❤️ Arpit</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+margin:0;
+font-family: 'Segoe UI';
+background:black;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* STAR BACKGROUND */
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://i.imgur.com/YKY28eT.png");
+animation:moveStars 60s linear infinite;
+z-index:-1;
+}
+
+@keyframes moveStars{
+from{background-position:0 0;}
+to{background-position:10000px 5000px;}
+}
+
+/* INTRO */
+
+.intro{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.netflix{
+font-size:90px;
+color:red;
+letter-spacing:8px;
+animation:zoom 3s ease forwards;
+}
+
+@keyframes zoom{
+0%{transform:scale(0.3);opacity:0;}
+100%{transform:scale(1);opacity:1;}
+}
+
+.start{
+padding:20px 60px;
+font-size:24px;
+border:none;
+border-radius:40px;
+background:red;
+color:white;
+cursor:pointer;
+margin-top:30px;
+}
+
+/* MAIN */
+
+.main{
+display:none;
+padding-top:60px;
+}
+
+h1{
+font-size:60px;
+text-shadow:0 0 20px pink;
+}
+
+.message{
+width:70%;
+margin:auto;
+font-size:22px;
+line-height:1.6;
+min-height:140px;
+}
+
+/* SLIDER */
+
+.slider{
+margin-top:30px;
+}
+
+.slider img{
+width:260px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.6);
+}
+
+/* BUTTONS */
+
+button{
+padding:15px 40px;
+font-size:20px;
+border:none;
+border-radius:30px;
+margin:20px;
+cursor:pointer;
+}
+
+.yes{
+background:#00ff99;
+color:black;
+}
+
+.no{
+background:#ff4d6d;
+position:absolute;
+}
+
+/* HEARTS */
+
+.heart{
+position:absolute;
+color:#ff1a75;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-1000px);}
+}
+
+/* ROSES */
+
+.rose{
+position:absolute;
+font-size:24px;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100px);}
+100%{transform:translateY(1000px);}
+}
+
+/* FINAL */
+
+.final{
+font-size:80px;
+margin-top:200px;
+text-shadow:0 0 30px pink;
+animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="intro">
+<div class="netflix">LOVE STORY</div>
+<h2>Starring Prachi ❤️ Arpit</h2>
+<button class="start" onclick="startMovie()">Start The Story</button>
+</div>
+
+<div class="main" id="main">
+
+<h1>Prachi ❤️</h1>
+
+<div class="message" id="text"></div>
+
+<div class="slider">
+<img id="slide" src="photo1.jpg">
+</div>
+
+<h2>Prachi, Will You Be Mine Forever? 💍</h2>
+
+<button class="yes" onclick="yesClick()">YES ❤️</button>
+<button class="no" onmouseover="run()">NO 😜</button>
+
+</div>
+
+<script>
+
+/* START */
+
+function startMovie(){
+document.querySelector(".intro").style.display="none";
+document.querySelector(".main").style.display="block";
+typing();
+}
+
+/* TYPING STORY */
+
+var msg="Prachi... the day you came into my life felt like a beautiful movie beginning. Every smile of yours lights up my world. Every moment with you feels magical. I don't know how our story will unfold, but I know one thing… I want you to be the main character of my life forever. Prachi… will you be mine? ❤️";
+
+var i=0;
+
+function typing(){
+if(i<msg.length){
+document.getElementById("text").innerHTML+=msg.charAt(i);
+i++;
+setTimeout(typing,40);
+}
+}
+
+/* SLIDER */
+
+var photos=["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg"];
+var index=0;
+
+setInterval(function(){
+index++;
+if(index>=photos.length){index=0;}
+document.getElementById("slide").src=photos[index];
+},3000);
+
+/* RUNNING BUTTON */
+
+function run(){
+var x=Math.random()*window.innerWidth;
+var y=Math.random()*window.innerHeight;
+
+var btn=document.querySelector(".no");
+btn.style.left=x+"px";
+btn.style.top=y+"px";
+}
+
+/* YES */
+
+function yesClick(){
+document.body.innerHTML="<div class='final'>Prachi ❤️ Arpit Forever 💖</div>";
+}
+
+/* HEARTS */
+
+setInterval(function(){
+
+var heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"%";
+heart.style.top="100%";
+
+heart.style.fontSize=(Math.random()*25+20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},6000);
+
+},300);
+
+/* ROSES */
+
+setInterval(function(){
+
+var rose=document.createElement("div");
+rose.className="rose";
+rose.innerHTML="🌹";
+
+rose.style.left=Math.random()*100+"%";
+
+document.body.appendChild(rose);
+
+setTimeout(()=>{rose.remove()},6000);
+
+},600);
+
+</script>
+
+</body>
+</html>
